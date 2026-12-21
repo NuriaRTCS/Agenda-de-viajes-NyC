@@ -1,4 +1,4 @@
-const CACHE_NAME = 'agenda-viajes-nyc-v5';
+const CACHE_NAME = 'agenda-viajes-nyc-v6';
 const APP_SHELL = [
   './',
   './index.html',

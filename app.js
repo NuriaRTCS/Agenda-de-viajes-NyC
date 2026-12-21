@@ -4437,7 +4437,19 @@ rowsHtml.push(`
           ${planCellHtml}
         </td>
         <td style="vertical-align: top; padding: 0.35rem 0.45rem;">
-          <div class="inline-meals-stacked" style="display: flex; flex-direction: column; gap: 0.35rem;">
+          ${(() => {
+            const mealsKey = `${trip ? trip.id : 't'}_meals_${day._origIndex}`;
+            const isMealsOpen = isMealsDetailsOpen(mealsKey);
+            const lunchSummary = parsedLunch.type ? `☀️ ${escapeHtml(parsedLunch.type)}` : "";
+            const dinnerSummary = parsedDinner.type ? `🌙 ${escapeHtml(parsedDinner.type)}` : "";
+            const mealPreviewText = [lunchSummary, dinnerSummary].filter(Boolean).join(" · ") || "Sin planificar";
+            return `
+          <details class="day-meals-details" data-meals-key="${escapeHtml(mealsKey)}" ${isMealsOpen ? "open" : ""} ontoggle="handleMealsDetailsToggle(this)">
+            <summary class="day-meals-summary" title="Haz clic para desplegar o plegar comidas y cenas">
+              <span class="meals-summary-chevron" aria-hidden="true">▸</span>
+              <span class="meals-summary-label">🍽️ ${mealPreviewText}</span>
+            </summary>
+            <div class="inline-meals-stacked" style="display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.35rem;">
             <!-- MEDIODÍA -->
             <div class="inline-meal-editor" style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 6px; padding: 0.25rem 0.35rem;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
@@ -4502,6 +4514,8 @@ rowsHtml.push(`
                 onchange="handleInlineMealDetailChange(${day._origIndex}, 'dinner', this.value)">
             </div>
           </div>
+          </details>`;
+          })()}
         </td>
         <td class="col-itinerary-actions no-print">
           <div class="row-actions-compact">
@@ -4517,6 +4531,7 @@ rowsHtml.push(`
   tbody.innerHTML = rowsHtml.join("");
   initItineraryDragAndDrop();
   if (typeof updateToggleAllRoutesButton === "function") updateToggleAllRoutesButton();
+  if (typeof updateToggleAllMealsButton === "function") updateToggleAllMealsButton();
 }
 
 let draggedDayIndex = null;
@@ -8748,6 +8763,79 @@ window.isRouteDetailsOpen = isRouteDetailsOpen;
 window.handleRouteDetailsToggle = handleRouteDetailsToggle;
 window.toggleAllItineraryRoutes = toggleAllItineraryRoutes;
 window.updateToggleAllRoutesButton = updateToggleAllRoutesButton;
+
+// Estado persistente de desplegables de comidas/cenas en Itinerarios
+const OPEN_MEALS_STORAGE_KEY = "agenda_viajes_open_meals_v1";
+
+function getOpenMealsSet() {
+  try {
+    const raw = localStorage.getItem(OPEN_MEALS_STORAGE_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function saveOpenMealsSet(set) {
+  try {
+    localStorage.setItem(OPEN_MEALS_STORAGE_KEY, JSON.stringify(Array.from(set)));
+  } catch (e) {}
+}
+
+function isMealsDetailsOpen(mealsKey) {
+  return getOpenMealsSet().has(mealsKey);
+}
+
+function handleMealsDetailsToggle(detailsEl) {
+  if (!detailsEl) return;
+  const key = detailsEl.getAttribute("data-meals-key");
+  if (!key) return;
+  const set = getOpenMealsSet();
+  if (detailsEl.open) {
+    set.add(key);
+  } else {
+    set.delete(key);
+  }
+  saveOpenMealsSet(set);
+  updateToggleAllMealsButton();
+}
+
+function updateToggleAllMealsButton() {
+  const btn = document.getElementById("btnToggleAllMeals");
+  if (!btn) return;
+  const allDetails = Array.from(document.querySelectorAll("#itineraryDaysTbody .day-meals-details"));
+  if (allDetails.length === 0) {
+    btn.style.display = "none";
+    return;
+  }
+  btn.style.display = "inline-flex";
+  const anyClosed = allDetails.some(d => !d.open);
+  btn.innerHTML = anyClosed ? "🍽️ Mostrar comidas" : "🍽️ Ocultar comidas";
+  btn.title = anyClosed ? "Desplegar comidas y cenas de todos los días" : "Plegar comidas y cenas de todos los días";
+}
+
+function toggleAllItineraryMeals() {
+  const allDetails = Array.from(document.querySelectorAll("#itineraryDaysTbody .day-meals-details"));
+  if (allDetails.length === 0) return;
+  const shouldOpen = allDetails.some(d => !d.open);
+  const set = getOpenMealsSet();
+  allDetails.forEach(d => {
+    d.open = shouldOpen;
+    const key = d.getAttribute("data-meals-key");
+    if (key) {
+      if (shouldOpen) set.add(key);
+      else set.delete(key);
+    }
+  });
+  saveOpenMealsSet(set);
+  updateToggleAllMealsButton();
+}
+
+window.isMealsDetailsOpen = isMealsDetailsOpen;
+window.handleMealsDetailsToggle = handleMealsDetailsToggle;
+window.toggleAllItineraryMeals = toggleAllItineraryMeals;
+window.updateToggleAllMealsButton = updateToggleAllMealsButton;
 window.toggleModalActivityBold = toggleModalActivityBold;
 window.setModalActivityColor = setModalActivityColor;
 window.toggleModalActLinkSection = toggleModalActLinkSection;

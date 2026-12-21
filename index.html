@@ -20,8 +20,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
   <!-- Base components + Editorial NyC Design System -->
-  <link rel="stylesheet" href="./base-components.css?v=5" />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./base-components.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <div class="app-shell">
@@ -273,6 +273,9 @@
                 <span class="card-subtitle-hint">(1) Distancia y tiempo estimados según Google Maps</span>
                 <button type="button" id="btnToggleAllRoutes" class="btn btn-secondary btn-sm no-print" onclick="toggleAllItineraryRoutes()" title="Desplegar o plegar todos los mapas del itinerario">
                   🗺️ Mostrar mapas
+                </button>
+                <button type="button" id="btnToggleAllMeals" class="btn btn-secondary btn-sm no-print" onclick="toggleAllItineraryMeals()" title="Desplegar o plegar comidas y cenas del itinerario">
+                  🍽️ Mostrar comidas
                 </button>
                 <button type="button" class="btn-sync-gmaps no-print" onclick="syncItineraryWithGoogleMaps()" title="Recalcular dinámicamente distancias y tiempos de llegada con Google Maps">
                   🔄 Actualizar Google Maps
@@ -1855,9 +1858,9 @@
   </footer>
 
   <!-- SCRIPTS -->
-  <script src="./data.js"></script>
-  <script src="./cloudSync.js"></script>
-  <script src="./app.js"></script>
-  <script src="./ui-shell.js"></script>
+  <script src="./data.js?v=6"></script>
+  <script src="./cloudSync.js?v=6"></script>
+  <script src="./app.js?v=6"></script>
+  <script src="./ui-shell.js?v=6"></script>
 </body>
 </html>
