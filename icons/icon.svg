@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E2E40"/>
+      <stop offset="55%" stop-color="#4A2736"/>
+      <stop offset="100%" stop-color="#8B3A2B"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F1D58E"/>
+      <stop offset="100%" stop-color="#C49A45"/>
+    </linearGradient>
+    <linearGradient id="globeFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2D4A63"/>
+      <stop offset="100%" stop-color="#182736"/>
+    </linearGradient>
+  </defs>
+  <!-- Framed Passport Emblem -->
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <rect x="26" y="26" width="460" height="460" rx="88" fill="none" stroke="url(#gold)" stroke-width="8" opacity="0.72"/>
+
+  <!-- Globe (High contrast for 16px favicon & sidebar) -->
+  <circle cx="246" cy="224" r="118" fill="url(#globeFill)" stroke="#FBF8F1" stroke-width="11"/>
+  <!-- Latitude lines -->
+  <path d="M132 224 H360" stroke="#FBF8F1" stroke-width="7" opacity="0.85"/>
+  <path d="M150 168 Q246 196 342 168" fill="none" stroke="#FBF8F1" stroke-width="6" opacity="0.75"/>
+  <path d="M150 280 Q246 252 342 280" fill="none" stroke="#FBF8F1" stroke-width="6" opacity="0.75"/>
+  <!-- Longitude meridians -->
+  <ellipse cx="246" cy="224" rx="58" ry="118" fill="none" stroke="#FBF8F1" stroke-width="7" opacity="0.85"/>
+  <path d="M246 106 V342" stroke="#FBF8F1" stroke-width="6" opacity="0.7"/>
+
+  <!-- Golden Flight Path Arc -->
+  <path d="M98 296 C158 190 250 132 372 128" fill="none" stroke="url(#gold)" stroke-width="11" stroke-linecap="round" stroke-dasharray="16 14"/>
+
+  <!-- Soaring Airplane Icon (Top Right of Globe) -->
+  <g transform="translate(382 124) rotate(-26)">
+    <path d="M44 0 L-22 -24 L-8 -4 L-38 -12 L-46 0 L-38 12 L-8 4 L-22 24 Z" fill="url(#gold)" stroke="#1E2E40" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- NyC Monogram Ribbon -->
+  <rect x="140" y="376" width="232" height="60" rx="30" fill="#FBF8F1" stroke="url(#gold)" stroke-width="5"/>
+  <text x="256" y="417" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="700" letter-spacing="4" fill="#1E2E40">NyC</text>
+</svg>

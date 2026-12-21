@@ -1,0 +1,19 @@
+{
+  "name": "Agenda de viajes NyC",
+  "short_name": "Viajes NyC",
+  "description": "Cuaderno y planificador familiar de viajes NyC: itinerarios, alojamientos, banco de comidas, entradas, gastos y presupuesto.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF8F1",
+  "theme_color": "#1E2E40",
+  "orientation": "any",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
