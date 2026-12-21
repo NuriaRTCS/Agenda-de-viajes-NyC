@@ -825,6 +825,125 @@ html[data-theme="night"] .sidebar .nav-tab.active .nav-badge {
   font-size: 0.88rem;
 }
 
+/* ==========================================================================
+   Editorial Trip Selector Pills ("Viaje a consultar" in Itinerarios)
+   ========================================================================== */
+
+.trip-nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.trip-pill,
+.trip-pill-hero,
+.trip-pill-compact,
+.trip-pill-emerald,
+.trip-pill-amber,
+.trip-pill-indigo,
+.trip-pill-blue,
+.trip-pill-rose,
+.trip-pill-purple {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.42rem !important;
+  padding: 0.42rem 0.85rem !important;
+  border-radius: 999px !important;
+  background: var(--bg-surface-alt) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-strong) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  box-shadow: var(--shadow-sm) !important;
+  cursor: pointer;
+  transition: all 0.18s ease !important;
+}
+
+.trip-pill:hover,
+.trip-pill-hero:hover,
+.trip-pill-compact:hover,
+.trip-pill-emerald:hover,
+.trip-pill-amber:hover,
+.trip-pill-indigo:hover,
+.trip-pill-blue:hover,
+.trip-pill-rose:hover,
+.trip-pill-purple:hover {
+  background: var(--bg-surface) !important;
+  color: var(--ink-blue) !important;
+  border-color: var(--accent) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md) !important;
+}
+
+.trip-pill.active,
+.trip-pill-hero.active,
+.trip-pill-compact.active,
+.trip-pill-emerald.active,
+.trip-pill-amber.active,
+.trip-pill-indigo.active,
+.trip-pill-blue.active,
+.trip-pill-rose.active,
+.trip-pill-purple.active {
+  background: #1E2E40 !important;
+  color: #FBF8F1 !important;
+  border-color: var(--gold) !important;
+  box-shadow: 0 4px 12px rgba(30, 46, 64, 0.24) !important;
+  transform: none;
+}
+
+.trip-pill.is-past:not(.active),
+.trip-pill-compact.is-past:not(.active) {
+  opacity: 0.72;
+  background: var(--bg-subtle) !important;
+  border-style: dashed !important;
+}
+
+.trip-pill .pill-badge {
+  font-family: var(--font-subheading);
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  padding: 0.1rem 0.45rem !important;
+  border-radius: 999px !important;
+}
+
+.trip-pill .pill-badge-next {
+  background: var(--gold-soft) !important;
+  color: var(--amber) !important;
+  border: 1px solid rgba(197, 155, 67, 0.35) !important;
+}
+
+.trip-pill .pill-badge-ongoing {
+  background: var(--sage-soft) !important;
+  color: var(--sage) !important;
+  border: 1px solid rgba(62, 107, 82, 0.35) !important;
+}
+
+.trip-pill.active .pill-badge-next,
+.trip-pill.active .pill-badge-ongoing {
+  background: rgba(232, 202, 126, 0.22) !important;
+  color: #F1D58E !important;
+  border-color: rgba(232, 202, 126, 0.45) !important;
+}
+
+html[data-theme="night"] .trip-pill,
+html[data-theme="night"] .trip-pill-hero,
+html[data-theme="night"] .trip-pill-compact {
+  background: var(--bg-surface-alt) !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border-strong) !important;
+}
+
+html[data-theme="night"] .trip-pill.active,
+html[data-theme="night"] .trip-pill-hero.active,
+html[data-theme="night"] .trip-pill-compact.active {
+  background: var(--accent) !important;
+  color: #FFFFFF !important;
+  border-color: var(--gold) !important;
+}
+
 /* KPI Stat Cards */
 .stats-grid {
   display: grid;
@@ -1481,13 +1600,20 @@ html[data-theme="night"] .route-summary-meta {
 
 /* Zero horizontal scroll on Itinerary table at all desktop/tablet widths */
 #tab-itineraries .table-responsive {
-  overflow-x: hidden;
+  overflow-x: hidden !important;
+  margin: 0 !important;
+  border: none !important;
 }
 
 #itineraryDaysTable {
   width: 100% !important;
   min-width: 0 !important;
+  max-width: 100% !important;
   table-layout: fixed;
+}
+
+#itineraryDaysTable th.col-itinerary-plan {
+  min-width: 0 !important;
 }
 
 #itineraryDaysTable th:nth-child(1),
@@ -1996,16 +2122,22 @@ html[data-theme="night"] .trip-pill.active {
 /* Mobile & Tablet Native Card Layout for Itinerary Table (<= 900px) — Zero horizontal scroll */
 @media (max-width: 900px) {
   #tab-itineraries .table-responsive {
-    overflow-x: visible;
+    overflow-x: hidden !important;
+    margin: 0 !important;
+    border: none !important;
   }
 
   #itineraryDaysTable,
   #itineraryDaysTable tbody {
-    display: block;
+    display: block !important;
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
-    table-layout: auto;
+    table-layout: auto !important;
+  }
+
+  #itineraryDaysTable th.col-itinerary-plan {
+    min-width: 0 !important;
   }
 
   #itineraryDaysTable thead {
