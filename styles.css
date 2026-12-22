@@ -1133,6 +1133,8 @@ html[data-theme="night"] .trip-pill-compact.active {
   field-sizing: content;
   overflow: hidden;
   resize: none !important;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .day-activity-multi-row {
@@ -1162,6 +1164,8 @@ html[data-theme="night"] .trip-pill-compact.active {
   min-width: 0;
   overflow-wrap: break-word;
   word-break: break-word;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* Collapsible Route / Map Accordion in Itinerary */
@@ -1571,6 +1575,26 @@ html[data-theme="night"] .route-summary-meta {
   cursor: pointer;
   transition: background 0.15s ease;
   overflow-wrap: break-word;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.activity-nodisp-wrap {
+  margin: 0.15rem 0 0.15rem 1.85rem;
+}
+
+.activity-nodisp-wrap .no-displacement-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--sage);
+  background: var(--sage-soft);
+  border: 1px solid color-mix(in srgb, var(--sage) 30%, transparent);
+  padding: 0.08rem 0.48rem;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .inline-plan-formatted:hover {

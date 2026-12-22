@@ -4003,12 +4003,14 @@ function renderDayActivitiesCell(day, trip) {
                   onchange="saveInlineDayPlan(${day._origIndex}, this.value)">${escapeHtml(actText)}</textarea>
               `}
             </div>
-            ${isNoDisp ? `
-              <span class="no-displacement-badge" title="Actividad sin desplazamiento asociado" style="font-size: 0.7rem; color: #15803d; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 1px 6px; border-radius: 4px; white-space: nowrap; font-weight: 600; display: inline-flex; align-items: center; gap: 3px;">
+          </div>
+          ${isNoDisp ? `
+            <div class="activity-nodisp-wrap">
+              <span class="no-displacement-badge" title="Actividad sin desplazamiento asociado">
                 🚶 Sin desplazamiento
               </span>
-            ` : ''}
-          </div>
+            </div>
+          ` : ''}
           ${actLinkHtml}
           ${routeBox}
         </div>
@@ -4035,16 +4037,18 @@ function renderDayActivitiesCell(day, trip) {
             <span class="activity-drag-handle" title="Arrastra para reordenar esta actividad dentro del día">⋮⋮</span>
             <strong class="activity-code-inline">${day.dayNum}.${actIdx + 1}</strong>
             <span class="day-activity-multi-text" style="${textStyle}">${formatActivityRichText(act.text || '(Sin descripción)')}</span>
-            ${isNoDisp ? `
-              <span class="no-displacement-badge" title="Actividad sin desplazamiento asociado" style="font-size: 0.68rem; color: #15803d; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 1px 5px; border-radius: 4px; font-weight: 600; white-space: nowrap; flex-shrink: 0;">
-                🚶 Sin desplazamiento
-              </span>
-            ` : ''}
           </div>
           <div class="no-print" style="display: inline-flex; align-items: center; gap: 0.25rem; flex-shrink: 0;">
             <button type="button" class="btn-action-micro btn-action-micro-danger" onclick="deleteInlineActivity(${day._origIndex}, ${actIdx})" title="Eliminar esta línea de actividad">🗑️</button>
           </div>
         </div>
+        ${isNoDisp ? `
+          <div class="activity-nodisp-wrap">
+            <span class="no-displacement-badge" title="Actividad sin desplazamiento asociado">
+              🚶 Sin desplazamiento
+            </span>
+          </div>
+        ` : ''}
         ${actLinkHtml}
         ${routeBox}
       </div>
