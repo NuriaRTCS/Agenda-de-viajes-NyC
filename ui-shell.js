@@ -60,9 +60,12 @@
   // ------------------------------------------------------------------------
   // 3. BADGES DEL SIDEBAR Y TARJETA DE PROGRESO DE ALOJAMIENTOS
   // ------------------------------------------------------------------------
-  function formatEurShort(val) {
+  function formatEurExact(val) {
+    if (typeof formatCurrency === 'function') {
+      return formatCurrency(val);
+    }
     const num = Number(val) || 0;
-    return num.toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + ' €';
+    return num.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
   }
 
   window.updateSidebarMeta = function () {
@@ -78,31 +81,40 @@
       const badgeTrips = document.getElementById('badgeTripsCount');
       if (badgeTrips) badgeTrips.textContent = trips.length;
 
-      // Badge Días / Noches
-      let totalDays = 0;
+      // Calcular noches, entradas, coste total, abonado y pendiente usando exactamente la misma lógica que renderStats()
+      let totalNights = 0;
       let totalTickets = 0;
       let totalAccommCost = 0;
+      let totalPaid = 0;
       let totalPendingCost = 0;
 
       trips.forEach((trip) => {
+        let tripCost = 0;
         if (Array.isArray(trip.stages) && trip.stages.length > 0) {
           trip.stages.forEach((st) => {
-            totalDays += (st.accommodation && Number(st.accommodation.nights)) || 0;
-            totalAccommCost += (st.accommodation && Number(st.accommodation.totalCost)) || 0;
-            totalPendingCost += (st.accommodation && Number(st.accommodation.pendingCost)) || 0;
+            totalNights += Number(st.nights || (st.accommodation && st.accommodation.nights) || 0);
+            tripCost += Number(st.cost || (st.accommodation && st.accommodation.totalCost) || 0);
           });
         } else if (trip.accommodation) {
-          totalDays += Number(trip.accommodation.nights) || 0;
-          totalAccommCost += Number(trip.accommodation.totalCost) || 0;
-          totalPendingCost += Number(trip.accommodation.pendingCost) || 0;
+          totalNights += Number(trip.accommodation.nights) || 0;
+          tripCost = Number(trip.accommodation.totalCost) || 0;
         }
+        totalAccommCost += tripCost;
+
+        const paidAmt = typeof getTripTotalPaid === 'function'
+          ? Number(getTripTotalPaid(trip)) || 0
+          : Math.max(0, tripCost - (Number(trip.accommodation && trip.accommodation.pendingCost) || 0));
+
+        totalPaid += paidAmt;
+        totalPendingCost += Math.max(0, tripCost - paidAmt);
+
         if (Array.isArray(trip.tickets)) {
           totalTickets += trip.tickets.length;
         }
       });
 
       const badgeDays = document.getElementById('badgeDaysCount');
-      if (badgeDays) badgeDays.textContent = totalDays + 'n';
+      if (badgeDays) badgeDays.textContent = totalNights + 'n';
 
       // Badge Entradas
       const badgeTickets = document.getElementById('badgeTicketsCount');
@@ -119,8 +131,7 @@
         badgeMeals.textContent = mealBank.length;
       }
 
-      // Tarjeta de progreso de Alojamientos (Pagado vs Total)
-      const totalPaid = Math.max(0, totalAccommCost - totalPendingCost);
+      // Tarjeta de progreso de Alojamientos (Pagado vs Total exacto)
       const pct = totalAccommCost > 0 ? Math.min(100, Math.round((totalPaid / totalAccommCost) * 100)) : 0;
 
       const elYear = document.getElementById('sidebarGoalYear');
@@ -132,7 +143,7 @@
       if (elPct) elPct.textContent = pct + '%';
       if (elBar) elBar.style.width = pct + '%';
       if (elPace) {
-        elPace.textContent = `Pagado: ${formatEurShort(totalPaid)} · Pend.: ${formatEurShort(totalPendingCost)}`;
+        elPace.textContent = `Abonado: ${formatEurExact(totalPaid)} · Pend.: ${formatEurExact(totalPendingCost)}`;
       }
 
       // Sincronizar estado de la nube en el sidebar
